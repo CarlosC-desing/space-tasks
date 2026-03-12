@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+/* Industrial base */
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: theme(fontFamily.mono);
+  background: #000;
+}
+
+::selection {
+  background: rgba(0, 255, 0, 0.25);
+}
+
+/* Subtle scanline overlay */
+.wy-scanlines {
+  position: relative;
+  isolation: isolate;
+}
+.wy-scanlines::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.0) 0px,
+    rgba(0, 0, 0, 0.0) 2px,
+    rgba(0, 0, 0, 0.18) 3px
+  );
+  mix-blend-mode: multiply;
+  opacity: 0.45;
+}
+
+/* Thin grid hint */
+.wy-grid {
+  background-image:
+    linear-gradient(rgba(0, 255, 0, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 0, 0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+  background-position: -1px -1px;
+}
+
